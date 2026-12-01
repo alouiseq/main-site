@@ -1,5 +1,28 @@
 [
   {
+    "id": "exectheedge",
+    "name": "ExecTheEdge",
+    "status": "In development",
+    "tagline": "A trade journal that shows when you broke your own rules.",
+    "description": "I built this because my strategy worked on paper and I kept breaking my own rules anyway. Every trade gets tagged with the signal I took it on, and when I close it, the journal checks whether I actually followed the plan. Then it shows me the P&L for the trades where I did versus the trades where I didn't. Once a stop or a rule check is logged, it's locked, so I can't fudge the numbers later. It's in alpha, and I use it every day for my own BTC, gold, and options trading.",
+    "image": "exectheedge-reports.webp",
+    "imageAlt": "ExecTheEdge Reports view showing Compliance Edge, comparing trades that followed the plan against trades that broke the rules.",
+    "imageWidth": 1144,
+    "imageHeight": 844,
+    "techStack": {
+      "frontend": ["Next.js", "TypeScript", "Tailwind"],
+      "backend": ["Supabase", "Clerk"],
+      "deployment": ["Vercel"]
+    },
+    "links": [
+      {
+        "label": "Follow on X",
+        "url": "https://x.com/exectheedge"
+      }
+    ],
+    "featured": true
+  },
+  {
     "id": "tenxrep",
     "name": "TenXRep",
     "tagline": "10X your fitness journey",

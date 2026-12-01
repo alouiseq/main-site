@@ -22,6 +22,11 @@ const ProjectsSection = () => {
     return allTech;
   };
 
+  const getProjectLinks = (project) => project.links || [];
+
+  const hasCardLinks = (project) =>
+    Boolean(project.liveUrl || project.githubUrl || getProjectLinks(project).length);
+
   return (
     <section id="projects" className="projects-section">
       <motion.div
@@ -42,7 +47,7 @@ const ProjectsSection = () => {
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
       >
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <motion.div
             key={project.id}
             className="project-card"
@@ -57,46 +62,72 @@ const ProjectsSection = () => {
               {project.image && (
                 <img
                   src={getImagePath(project.image)}
-                  alt={`${project.name} screenshot`}
+                  alt={project.imageAlt || `${project.name} screenshot`}
                   className="project-image"
                   loading="lazy"
+                  width={project.imageWidth}
+                  height={project.imageHeight}
                 />
               )}
-              <div className="image-overlay">
-                <div className="overlay-links">
-                  <motion.a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="overlay-link"
-                    aria-label={`View ${project.name} live site`}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <i className="fa fa-external-link" aria-hidden="true" />
-                    <span>Live Site</span>
-                  </motion.a>
-                  {project.githubUrl && (
-                    <motion.a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="overlay-link"
-                      aria-label={`View ${project.name} on GitHub`}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <i className="fa fa-github" aria-hidden="true" />
-                      <span>GitHub</span>
-                    </motion.a>
-                  )}
+              {hasCardLinks(project) && (
+                <div className="image-overlay">
+                  <div className="overlay-links">
+                    {project.liveUrl && (
+                      <motion.a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="overlay-link"
+                        aria-label={`View ${project.name} live site`}
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <i className="fa fa-external-link" aria-hidden="true" />
+                        <span>Live Site</span>
+                      </motion.a>
+                    )}
+                    {project.githubUrl && (
+                      <motion.a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="overlay-link"
+                        aria-label={`View ${project.name} on GitHub`}
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <i className="fa fa-github" aria-hidden="true" />
+                        <span>GitHub</span>
+                      </motion.a>
+                    )}
+                    {getProjectLinks(project).map((link) => (
+                      <motion.a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="overlay-link"
+                        aria-label={link.label}
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <i className="fa fa-external-link" aria-hidden="true" />
+                        <span>{link.label}</span>
+                      </motion.a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="project-content">
               <div className="project-header">
-                <h3>{project.name}</h3>
+                <div className="project-title-row">
+                  <h3>{project.name}</h3>
+                  {project.status && (
+                    <span className="project-status">{project.status}</span>
+                  )}
+                </div>
                 {project.tagline && (
                   <p className="tagline tech-label">{project.tagline}</p>
                 )}
@@ -115,30 +146,46 @@ const ProjectsSection = () => {
                 </div>
               </div>
 
-              <div className="project-links">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link primary"
-                  aria-label={`Visit ${project.name}`}
-                >
-                  <i className="fa fa-external-link" aria-hidden="true" />
-                  View Live
-                </a>
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link secondary"
-                    aria-label={`View ${project.name} source code`}
-                  >
-                    <i className="fa fa-github" aria-hidden="true" />
-                    Source Code
-                  </a>
-                )}
-              </div>
+              {hasCardLinks(project) && (
+                <div className="project-links">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link primary"
+                      aria-label={`Visit ${project.name}`}
+                    >
+                      <i className="fa fa-external-link" aria-hidden="true" />
+                      View Live
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link secondary"
+                      aria-label={`View ${project.name} source code`}
+                    >
+                      <i className="fa fa-github" aria-hidden="true" />
+                      Source Code
+                    </a>
+                  )}
+                  {getProjectLinks(project).map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link secondary"
+                    >
+                      <i className="fa fa-external-link" aria-hidden="true" />
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="card-corner-accent" />
