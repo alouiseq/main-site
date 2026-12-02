@@ -47,6 +47,8 @@
     border-radius: 12px;
     overflow: hidden;
     position: relative;
+    display: flex;
+    flex-direction: column;
     transition: all 0.3s ease;
 
     // A single project shouldn't stretch across the full 1200px grid
@@ -163,20 +165,46 @@
 
   .project-content {
     padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   .project-header {
     margin-bottom: 1.5rem;
 
+    .project-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0 0 0.5rem;
+    }
+
     h3 {
       font-family: $font-heading;
       color: $platinum;
       font-size: 1.75rem;
-      margin: 0 0 0.5rem;
+      margin: 0;
 
       @include responsive($mobile) {
         font-size: 1.5rem;
       }
+    }
+
+    .project-status {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid $gold-nano;
+      border-radius: 4px;
+      color: $gold-nano;
+      font-family: $font-tech;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .tagline {
@@ -230,9 +258,14 @@
   .project-links {
     display: flex;
     gap: 1rem;
+    margin-top: auto;
 
     @include responsive($mobile) {
       flex-direction: column;
+    }
+
+    &:not(:has(.primary)) .project-link {
+      flex: 0 1 auto;
     }
 
     .project-link {
