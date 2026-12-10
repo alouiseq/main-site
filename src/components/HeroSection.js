@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { fadeInLeft, fadeInRight } from '../utils/animationVariants';
-import heroIllustration from '../assets/images/me_coding_animals.png';
+import heroIllustration from '../assets/images/me_coding_animals.webp';
 import './HeroSection.scss';
 
 const HeroSection = () => {
@@ -25,10 +25,9 @@ const HeroSection = () => {
             <span className="tech-label">Fullstack Engineer</span>
           </h1>
           <p className="hero-tagline">
-            Building digital experiences at the intersection of{' '}
-            <span className="accent">technology</span>,{' '}
-            <span className="accent">family</span>, and{' '}
-            <span className="accent">homesteading</span>
+            Building <span className="accent">AI tooling</span> and{' '}
+            <span className="accent">full-stack apps</span> at Pathstream, and{' '}
+            <span className="accent">personal projects</span> on the side
           </p>
           <motion.button
             className="cta-button"

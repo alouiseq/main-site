@@ -27,7 +27,7 @@
     "name": "TenXRep",
     "tagline": "10X your fitness journey",
     "description": "A modern workout planning and progress tracking platform featuring a comprehensive exercise library, weekly calendar-based scheduling, and 3D muscle visualization to help users achieve their fitness goals.",
-    "image": "tenxrep.png",
+    "image": "tenxrep.webp",
     "liveUrl": "https://tenxrep.com",
     "techStack": {
       "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS", "Three.js"],
